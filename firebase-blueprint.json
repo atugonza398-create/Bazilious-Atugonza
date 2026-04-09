@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and family relationships.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user." },
+        "displayName": { "type": "string", "description": "User's full name." },
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "photoURL": { "type": "string", "format": "url", "description": "URL to the user's profile picture." },
+        "role": { "type": "string", "enum": ["Main Admin", "Partial Admin", "Member", "Friend"], "description": "User's role in the family portal." },
+        "location": { "type": "string", "description": "User's city and country." },
+        "educationLevel": { "type": "string", "description": "User's highest education level." },
+        "relationType": { "type": "string", "description": "User's primary relationship to the family." },
+        "dateOfBirth": { "type": "string", "format": "date", "description": "User's date of birth (ISO 8601)." },
+        "birthPosition": { "type": "number", "description": "User's birth order in the family." },
+        "bio": { "type": "string", "description": "A short biography." },
+        "status": { "type": "string", "enum": ["online", "offline", "away"], "description": "Current online status." },
+        "showOnlineStatus": { "type": "boolean", "description": "Whether the user wants to show their online status." },
+        "blockedUsers": { "type": "array", "items": { "type": "string" }, "description": "List of UIDs the user has blocked." },
+        "archivedChats": { "type": "array", "items": { "type": "string" }, "description": "List of chat IDs the user has archived." },
+        "friends": { "type": "array", "items": { "type": "string" }, "description": "List of friend UIDs." },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "userId": { "type": "string" },
+              "type": { "type": "string" },
+              "customLabel": { "type": "string" }
+            }
+          },
+          "description": "Detailed family relationships."
+        }
+      },
+      "required": ["uid", "displayName", "email", "role"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single message in a chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["text", "image", "video", "voice", "file"] },
+        "viewOnce": { "type": "boolean" },
+        "attachmentUrl": { "type": "string", "format": "url" }
+      },
+      "required": ["id", "text", "senderId", "createdAt", "type"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "A family-wide broadcast channel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isPrivate": { "type": "boolean" }
+      },
+      "required": ["id", "name", "createdBy", "createdAt"]
+    },
+    "TodoTask": {
+      "title": "Todo Task",
+      "description": "A task for a user to complete.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "deadline": { "type": "string", "format": "date", "description": "The date by which the task should be completed." },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "text", "completed", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages within a specific chat (DM, group, or channel)."
+    },
+    "/channels/{channelId}": {
+      "schema": "Channel",
+      "description": "Broadcasting channels."
+    },
+    "/todos/{todoId}": {
+      "schema": "TodoTask",
+      "description": "User specific to-do tasks."
+    }
+  }
+}

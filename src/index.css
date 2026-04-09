@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-orange: var(--brand-orange);
+  --color-fb-blue: var(--fb-blue);
+  --color-fb-bg: var(--fb-bg);
+}
+
+@layer base {
+  :root {
+    --brand-purple: #6b21a8;
+    --brand-orange: #f97316;
+    --fb-blue: #1877f2;
+    --fb-bg: #f0f2f5;
+  }
+
+  :root.purple {
+    --brand-purple: #6b21a8;
+    --brand-orange: #f97316;
+    --fb-blue: #1877f2;
+    --fb-bg: #f0f2f5;
+  }
+  
+  :root.sunset {
+    --brand-purple: #ef4444;
+    --brand-orange: #f59e0b;
+    --fb-blue: #f97316;
+    --fb-bg: #fff7ed;
+  }
+
+  body {
+    @apply bg-fb-bg text-stone-900 antialiased overflow-x-hidden transition-colors duration-500;
+  }
+}
+
+@layer utilities {
+  .magical-glow {
+    box-shadow: 0 0 20px rgba(107, 33, 168, 0.3), 0 0 40px rgba(249, 115, 22, 0.1);
+  }
+  
+  .smokey-purple-edges {
+    position: relative;
+  }
+  
+  .smokey-purple-edges::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: inset 0 0 100px rgba(107, 33, 168, 0.2);
+    animation: smoke 10s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes smoke {
+  0% { box-shadow: inset 0 0 80px rgba(107, 33, 168, 0.1); }
+  100% { box-shadow: inset 0 0 150px rgba(107, 33, 168, 0.3); }
+}
+
+.word-transition {
+  display: inline-block;
+  animation: fadeInOut 3s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.3; transform: translateY(2px); }
+  50% { opacity: 1; transform: translateY(0); }
+}
+
+/* Facebook-style layout tweaks */
+.fb-header {
+  @apply sticky top-0 z-50 bg-white shadow-sm h-14 flex items-center px-4 justify-between;
+}
+
+.fb-sidebar {
+  @apply hidden lg:flex flex-col w-[300px] sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto py-4 px-2;
+}
+
+.fb-feed {
+  @apply flex-1 max-w-[680px] mx-auto py-6 px-4;
+}
+
+.fb-right-rail {
+  @apply hidden xl:flex flex-col w-[300px] sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto py-4 px-2;
+}
+
+.fb-card {
+  @apply bg-white rounded-lg shadow-sm border border-stone-200 mb-4 overflow-hidden;
+}
+
+.fb-nav-item {
+  @apply flex items-center gap-3 p-2 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer;
+}
+
+.fb-nav-item.active {
+  @apply bg-stone-100 text-fb-blue;
+}

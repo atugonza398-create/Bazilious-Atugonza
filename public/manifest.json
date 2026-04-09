@@ -1,0 +1,20 @@
+{
+  "name": "Family Connect Pro",
+  "short_name": "ConnectPro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfcfb",
+  "theme_color": "#b59d88",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/family/192/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://picsum.photos/seed/family/512/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

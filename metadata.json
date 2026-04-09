@@ -1,0 +1,5 @@
+{
+  "name": "Family Connect Pro",
+  "description": "A high-fidelity family portal with real-time messaging, video/voice calls, voice notes, view-once media, and advanced administrative controls.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}
